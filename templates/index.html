@@ -1,0 +1,32 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="chat-shell">
+    <header class="chat-header">
+      <h1>Chatbot</h1>
+      <p>AI応答対応のWebチャット</p>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite" aria-label="チャット履歴"></section>
+
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <label for="message" class="sr-only">メッセージ</label>
+      <input id="message" name="message" type="text" placeholder="メッセージを入力..." maxlength="4000" required>
+      <button id="send-button" type="submit">送信</button>
+    </form>
+
+    <p class="hint">APIキー未設定時はローカル応答で動作します。</p>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
